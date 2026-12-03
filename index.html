@@ -291,7 +291,7 @@ fieldset[hidden]{display:none}
       <p id="msg" role="status" style="margin-top:.75rem;color:var(--mute)"></p>
     </div>
 </div>
-<script>var DISCORD_URL = "https://discord.gg/Msu2MWXJ53";
+<script>var WEBHOOK_URL = "/api/candidature";
 // Colle ici l’adresse du webhook du salon staff (Discord > Intégrations > Webhooks). Laisse vide pour le copier-coller seul.
 var WEBHOOK_URL = "https://discord.com/api/webhooks/1575233030816141535/ny3mnVU6N23SFcADro170RGKuKnDKkufVf2jRnkl4C3AT7Yj-m0tf85uTykBlUsyRMAk";
 if(WEBHOOK_URL){
@@ -299,7 +299,7 @@ if(WEBHOOK_URL){
   var okp = document.querySelector("#out > p");
   if(okp) okp.innerHTML = "<strong>Merci !</strong> Ta candidature est transmise automatiquement au staff. Voici une copie pour toi.";
 }
-function sendToDiscord(title, text){
+function body: JSON.stringify({title: title, text: text})(title, text){
   msg.textContent = "Envoi au staff en cours…";
   fetch(WEBHOOK_URL, {
     method: "POST",
